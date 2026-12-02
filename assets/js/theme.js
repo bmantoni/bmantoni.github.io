@@ -1,6 +1,5 @@
 (() => {
   const root = document.documentElement;
-  const system = window.matchMedia('(prefers-color-scheme: dark)');
   const storageKey = 'blog-theme';
 
   try {
@@ -12,12 +11,11 @@
 
   document.addEventListener('DOMContentLoaded', () => {
     const toggle = document.querySelector('.theme-toggle');
-    const isDark = () => (root.dataset.theme ?? (system.matches ? 'dark' : 'light')) === 'dark';
+    const isDark = () => root.dataset.theme === 'dark';
     const syncToggle = () => toggle.setAttribute('aria-pressed', String(isDark()));
 
     syncToggle();
     toggle.hidden = false;
-    system.addEventListener('change', syncToggle);
 
     toggle.addEventListener('click', () => {
       root.dataset.theme = isDark() ? 'light' : 'dark';

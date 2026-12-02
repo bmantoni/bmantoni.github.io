@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="{{ site.lang | escape }}">
+<html lang="{{ site.lang | escape }}" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
+  <meta name="color-scheme" content="dark light">
   <title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title | escape }}</title>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
   <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
@@ -23,7 +23,7 @@
       <a class="site-name" href="{{ '/' | relative_url }}">{{ site.title | escape }}</a>
       <div class="header-actions">
         <nav aria-label="Site"><a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>Articles</a></nav>
-        <button class="theme-toggle" type="button" aria-pressed="false" hidden>
+        <button class="theme-toggle" type="button" aria-pressed="true" hidden>
           <span aria-hidden="true">◐</span> Dark mode
         </button>
       </div>
