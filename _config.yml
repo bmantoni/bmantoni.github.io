@@ -1,0 +1,27 @@
+title: "B. Mantoni"
+description: "A technical blog about software and generative visuals."
+url: "https://bmantoni.github.io"
+baseurl: ""
+lang: en
+markdown: kramdown
+highlighter: rouge
+permalink: /:title/
+show_drafts: false
+unpublished: false
+future: false
+
+kramdown:
+  input: GFM
+  math_engine: mathjax
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+
+exclude:
+  - AGENTS.md
+  - README.md
+  - assets/media/drafts
