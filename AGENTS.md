@@ -23,10 +23,10 @@ Jekyll builds a static site from Markdown and Liquid. `index.html` lists posts. 
 
 ## Writing in Markdown
 
-- Open the repository root as an Obsidian vault. In **Files and links**, turn off **Use Wikilinks** and choose **Relative path to file** for new links. Use ordinary Markdown headings, links, lists, tables, and fenced code with a language label. Start the article body with an H2 when it needs a heading. The layout supplies the H1.
-- Start in `_drafts/<slug>.md` with YAML front matter containing `title` and a short `description`. The post layout is assigned by default. Use a unique lowercase slug with hyphens and keep the one-segment permalink so relative media links resolve both in Obsidian and on the site.
+- Open the repository root as an Obsidian vault. The shared `.obsidian/app.json` configures standard relative Markdown links, automatic link updates, and `assets/media/` as the destination for pastes. Git ignores the other Obsidian settings files. Use ordinary Markdown headings, links, lists, tables, and fenced code with a language label. Start the article body with an H2 when it needs a heading. The layout supplies the H1.
+- Write directly in `_posts/YYYY-MM-DD-<slug>.md` with YAML front matter containing `title` and a short `description`. Use today's date when creating the file so Jekyll includes it in the local preview. The post layout is assigned by default. Use a unique lowercase slug with hyphens and keep the one-segment permalink so relative media links resolve in Obsidian and on the site.
 - Set `math: true` for posts with math. Write inline math as `$x^2$` and display math between standalone `$$` lines. Set `diagrams: true` for fenced `mermaid` diagrams. Give diagrams a descriptive label or nearby prose and preview them in the browser.
-- Keep approved screenshots, GIFs, MP4s, and poster frames in `assets/media/<slug>/`. Use descriptive filenames and alt text. A standard image reference looks like `![Frame after the palette reset](../assets/media/<slug>/palette-reset.png)`. The same syntax works for GIFs. Follow images with captions when needed.
+- Keep screenshots, GIFs, MP4s, and poster frames under `assets/media/`. Paste images directly in Obsidian. Subfolders are optional for media imported as a set. Use descriptive alt text, for example `![Frame after the palette reset](../assets/media/palette-reset.png)`. The same syntax works for GIFs. Follow images with captions when needed.
 - Embed MP4s with HTML using native controls, inline playback, and deferred video loading. Give the player an accessible label and include a Markdown link below it as a download fallback. Add captions for meaningful audio.
 
   ```html
@@ -39,7 +39,6 @@ Jekyll builds a static site from Markdown and Liquid. `index.html` lists posts. 
 
 ## Preview and publish
 
-1. Use the draft preview command in [README.md](README.md). Store draft-only media under `assets/media/drafts/<slug>/` and use matching relative links. That directory is Git-ignored and included only by the preview configuration. Keep private drafts untracked.
+1. Use the local preview command in [README.md](README.md). Keep unfinished posts and unpublished media in the local working copy.
 2. Review the article on desktop and mobile. Check text and captions, links, code overflow, image and GIF loading, video playback, formulas, and diagram rendering in the local preview.
-3. After editorial approval, move the draft to `_posts/YYYY-MM-DD-<slug>.md`. Move the approved media into `assets/media/<slug>/` and update the links. Build with `bundle exec jekyll build --strict_front_matter` and inspect the article and its media in `_site`.
-4. Use a pull request to review the changes. The workflow in `.github/workflows/pages.yml` builds the site in pull requests and deploys from `main` once GitHub Pages uses GitHub Actions as its source. Verify the deployment and final article URL after merging.
+3. After editorial approval, stage the article and its approved media by filename, commit, and push to `main`. The workflow in `.github/workflows/pages.yml` deploys from `main`. Verify the deployment and final article URL.

@@ -1,0 +1,6 @@
+{
+  "attachmentFolderPath": "assets/media",
+  "alwaysUpdateLinks": true,
+  "newLinkFormat": "relative",
+  "useMarkdownLinks": true
+}

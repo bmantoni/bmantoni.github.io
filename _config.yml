@@ -24,4 +24,3 @@ defaults:
 exclude:
   - AGENTS.md
   - README.md
-  - assets/media/drafts

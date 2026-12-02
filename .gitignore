@@ -3,5 +3,5 @@
 /.jekyll-metadata
 /.bundle/
 /vendor/bundle/
-/.obsidian/
-/assets/media/drafts/
+/.obsidian/*
+!/.obsidian/app.json
