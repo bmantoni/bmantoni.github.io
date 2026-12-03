@@ -7,7 +7,7 @@ diagrams: true
 
 {% include youtube-short.html id="-mJhwDM-Sj8" title="Abstract Example" %}
 
-I wanted to [create evolving visuals that I could guide with thematic prompt inputs via a storyboard](https://github.com/bmantoni/thematic-evolution-ai-video-generator) json file, using diffusion models on my local GPUs. At first I tried video models (eg Wan) but since they process the whole segment, I found they struggle to take creative leaps and respond well to new prompts in a natural timeline. So I switched to a frame-by-frame approach with Flux. But the interesting parts came when I had to reign in the chaos that is introduced by both feedback and high levels of denoise.
+I wanted to [create evolving visuals that I could guide](https://github.com/bmantoni/thematic-evolution-ai-video-generator) with thematic prompt inputs via a [storyboard json file](https://github.com/bmantoni/thematic-evolution-ai-video-generator/blob/main/storyboard_adaptive_denoise.json), using diffusion models on my local GPUs. At first I tried video models (eg Wan) but since they process the whole segment, I found they struggle to take creative leaps and respond well to new prompts in a natural timeline. So I switched to a frame-by-frame approach with Flux. But the interesting parts came when I had to reign in the chaos that is introduced by both feedback and high levels of denoise.
 
 Within the first few iterations of one of my early recursive image-generation tests, a bronze-and-silver spiral descended into a chaos of rainbows. Three seconds in, at frame 12, bands of red, turquoise, yellow, and violet ran through much of the image. The output was striking. But it wasn't under control.
 
