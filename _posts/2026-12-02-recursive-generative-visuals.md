@@ -41,10 +41,7 @@ flowchart TD
 *The starter feeds the first iteration. Every processed frame becomes the next input. RIFE runs after the sequence is generated, so its intermediate frames stay out of the feedback loop.*
 ## Chaining clips exposed the cost of continuity
 
-I started in ComfyUI with WAN, eventually using WAN 2.2 Fun Camera 14B. A Python script took the final frame of one short clip and fed it into the next, with a storyboard driving prompts and camera controls. A 300-frame attempt exceeded the GPU memory available in an early configuration. Shorter clips were practical, and the camera-conditioned model improved motion compared with the jitter I saw from smaller models.
-
-I chained enough clips to reach roughly a minute. As the sequence went on, surfaces softened and structures lost detail. Upscaling improved apparent sharpness, but I hadn't established that it could prevent the degradation across generations. I wanted to find out what would happen if I dictated the camera motion before asking a model to change the image.
-
+I started in ComfyUI with WAN, eventually using WAN 2.2 Fun Camera 14B. A Python script took the final frame of one short clip and fed it into the next, with a storyboard driving prompts and camera controls. But it struggled to introduce radical evolutions, so I changed to a frame-by-frame approach after seeing how strong Flux is at text-to-image. I built a simple ComfyUI workflow that takes in both an image and a text prompt.
 ## Moving the camera in Python created a different problem
 
 I switched to FLUX image-to-image through ComfyUI. Python and Pillow applied the zoom and rotation to the previous frame. FLUX then received that transformed image along with the current storyboard prompt. I fed the processed result back into the same loop.
@@ -58,19 +55,13 @@ I added two controls. **Feedback blend** mixes the transformed input with the FL
 *Frames 0, 4, 8, and 12 from `coherence_v2_test_Baseline`. The saved plan uses a 1.015× zoom per generated frame, 0.30 denoise, 0.50 feedback blend, and 0.80 color coherence. The bronze-and-silver palette stays recognizable. Several settings differ from the early run, so this is a comparison between configurations.*
 
 The baseline gave me smooth zoom and a relatively steady palette. It also held the visual theme more tightly than I wanted. I needed a way to open up the loop for a transition and then give the new image a chance to settle.
-
 ## The model needed a burst, then time to settle
 
-The storyboard let me vary prompt, denoise, blend, and color coherence over time. For a 25-second test, I began with metallic architecture and worked toward organic textures. At 20 seconds, frame 80, I reset the color reference to the latest completed frame and raised denoise to 0.80. The reference reset allowed the run to carry its current palette forward. In frames 81–82, organic forms started to emerge. Over the next few frames, the shape seemed to wobble between interpretations.
-
-I tried using RIFE to interpolate frames 79–88, then watched the result at normal, half, and quarter speed. The slowest version looked smoother, but I could still see the structures shifting between interpretations. That pointed me back to the generated frames themselves.
-
-I reran the same storyboard and changed only denoise at frames 83–87. The original plan holds 0.80 during those five frames. In the follow-up I stepped it down through 0.654, 0.550, 0.477, 0.425, and 0.388. The transition still oscillated briefly, then settled into the new form. In the contact sheet, the center in the controlled run keeps its rounded shape across frames 83 and 84. The original continues to change there.
+The storyboard let me vary prompt, denoise, blend, and color coherence over time. This lets me tweak how wildly the concepts evolve.
 
 ![Frames 79, 81, 83, and 84 compared across the original burst, controlled decay, and adaptive envelope](../assets/media/recursive-ai-visuals/organic-transition.jpg)
 
-*Each row shows the same four frame indices. Top: `recovered_organic_080`, with denoise held at 0.80 during the burst. Middle: `organic_080_three_frame_decay`, where denoise starts falling at frame 83. Bottom: `organic_adaptive_denoise`, where the envelope also changes denoise before the burst. The bottom row evolves from a patterned rosette into branching, gold-flecked tendrils.*
-
+*Each row shows the same four frame indices. Top: `recovered_organic_080`, with denoise held at 0.80 during the burst. Middle: `organic_080_three_frame_decay`, where denoise starts falling at frame 83. Bottom: `organic_adaptive_denoise`, where the envelope also changes denoise before the burst.*
 ## Turning the experiment into a storyboard control
 
 This made me think of how we use ADSR envelopes in audio production, or PID loops. I suggested this idea and ChatGPT helped me work through how to generalize the hand-set decay.
