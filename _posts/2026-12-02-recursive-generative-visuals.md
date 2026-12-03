@@ -7,16 +7,13 @@ diagrams: true
 
 {% include youtube-short.html id="-mJhwDM-Sj8" title="Abstract Example" %}
 
-I wanted to create evolving visuals that I could guide with thematic prompt inputs using AI on my local GPUs. At first I tried video diffusion models (eg Wan) but since they process the whole segment, I found they struggle to take creative leaps and respond well to new prompts in a natural timeline. So I switched to a frame-by-frame approach with Flux. But the interesting parts came when I had to reign in the chaos that is introduced by both feedback and high levels of denoise.
+I wanted to create evolving visuals that I could guide with thematic prompt inputs via a storyboard json file, using AI on my local GPUs. At first I tried video diffusion models (eg Wan) but since they process the whole segment, I found they struggle to take creative leaps and respond well to new prompts in a natural timeline. So I switched to a frame-by-frame approach with Flux. But the interesting parts came when I had to reign in the chaos that is introduced by both feedback and high levels of denoise.
 
 Within the first few iterations of one of my early recursive image-generation tests, a bronze-and-silver spiral descended into a chaos of rainbows. Three seconds in, at frame 12, bands of red, turquoise, yellow, and violet ran through much of the image. The output was striking. But it wasn't under control.
 
 ![Four frames of a metallic spiral accumulating bright rainbow bands](../assets/media/recursive-ai-visuals/runaway-feedback.jpg)
 
-*Frames 0, 4, 8, and 12 from `recursive_test_1`. At four generated frames per second, frame 12 lands at three seconds. The saved plan keeps denoise at 0.30 across all four samples.*
-
-I wanted to make continuous psychedelic visuals that could eventually evolve alongside electronic music. A scene might hold its shape while the camera moved, then change texture or theme on cue. Getting there meant giving motion, transformation, and color their own controls. My first attempt gave most of that work to a video model, but that asked too much of it. Eventually I built a number of controls using deterministic tools to work in concert with the model, all driven by a storyboard.json.
-
+My goal is psychedelic visuals that can eventually evolve alongside electronic music I produce. A scene might hold its shape while the camera moves, then change texture or theme on cue. Getting there meant giving motion, creative transformation, and color their own controls. Eventually, adaptive envelope-like mechanisms were needed. It works like this: 
 
 ```mermaid
 flowchart TD
@@ -42,7 +39,6 @@ flowchart TD
 ```
 
 *The starter feeds the first iteration. Every processed frame becomes the next input. RIFE runs after the sequence is generated, so its intermediate frames stay out of the feedback loop.*
-
 ## Chaining clips exposed the cost of continuity
 
 I started in ComfyUI with WAN, eventually using WAN 2.2 Fun Camera 14B. A Python script took the final frame of one short clip and fed it into the next, with a storyboard driving prompts and camera controls. A 300-frame attempt exceeded the GPU memory available in an early configuration. Shorter clips were practical, and the camera-conditioned model improved motion compared with the jitter I saw from smaller models.
