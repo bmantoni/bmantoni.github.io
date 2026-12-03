@@ -46,7 +46,7 @@ I started in ComfyUI with WAN, eventually using WAN 2.2 Fun Camera 14B. A Python
 
 I switched to FLUX image-to-image through ComfyUI. Python and Pillow applied the zoom and rotation to the previous frame. FLUX then received that transformed image along with the current storyboard prompt. I fed the processed result back into the same loop.
 
-That gave me a deterministic camera step and a new failure mode. Every small change the model introduced became part of the next input. In the opening sequence, the spiral's basic structure survives the first few iterations while spurious colors take hold along its edges. Separate early tests with a fixed seed or lower denoise still showed instability. The experiments suggested I needed to control what the loop carried forward.
+ Tests with a fixed seed or lower denoise showed too much instability. The experiments suggested I needed to control what the loop carried forward.
 
 I added two controls. **Feedback blend** mixes the transformed input with the FLUX output. At 0.50, each contributes half of the image before color correction. **Color coherence** matches the two chroma histograms in YCbCr toward a reference palette. It constrains the distribution of colors while leaving the model free to rearrange the structures that carry them. The corrected RGB frame then goes back into the loop. [Renderer README](https://github.com/bmantoni/thematic-evolution-ai-video-generator/blob/main/README.md)
 
