@@ -1,6 +1,6 @@
 ---
-title: "Beyond Text-to-Video: Building a Recursive AI Engine for Psychedelic Visuals"
-description: "How a failed experiment in chaining AI video clips led to a recursive renderer with separate controls for camera motion, visual evolution, and color."
+title: Building a Recursive AI Engine for Psychedelic Visuals
+description: How a failed experiment in chaining AI video clips led to a recursive renderer with separate controls for camera motion, visual evolution, and color.
 math: true
 diagrams: true
 ---
