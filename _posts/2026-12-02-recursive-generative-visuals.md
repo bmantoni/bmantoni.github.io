@@ -4,7 +4,9 @@ description: "How a failed experiment in chaining AI video clips led to a recurs
 math: true
 diagrams: true
 ---
-{% include youtube-short.html id="-mJhwDM-Sj8" title="Visualizer Short" %}
+
+{% include youtube-short.html id="-mJhwDM-Sj8" title="Abstract Example" %}
+
 I wanted to create evolving visuals that I could guide with thematic prompt inputs using AI on my local GPUs. At first I tried video diffusion models (eg Wan) but since they process the whole segment, I found they struggle to take creative leaps and respond well to new prompts in a natural timeline. So I switched to a frame-by-frame approach with Flux. But the interesting parts came when I had to reign in the chaos that is introduced by both feedback and high levels of denoise.
 
 Within the first few iterations of one of my early recursive image-generation tests, a bronze-and-silver spiral descended into a chaos of rainbows. Three seconds in, at frame 12, bands of red, turquoise, yellow, and violet ran through much of the image. The output was striking. But it wasn't under control.
@@ -103,6 +105,8 @@ Camera motion now lives in an affine transform. The storyboard sets the prompt a
 The examples here establish what worked on this starter and timeline. Other starters and longer runs still need validation, and synchronization with music remains a goal. What I have now is a way to compose a visual change in time: hold a scene, let it transform, and give the new form room to settle.
 
 ## Samples - What I've Made So Far
+
+{% include youtube-short.html id="2EUdHfB7-ak" title="Visualizer Short" %}
 
 [Using a surreal human form as the starter and coaxing it to drive more and more abstraction from the facial contours](https://youtube.com/shorts/2EUdHfB7-ak?si=sHCu5Bs9U4vbyWWt)
 
