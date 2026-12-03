@@ -90,6 +90,18 @@ time { color: var(--muted); font: .85rem / 1.6 var(--mono); font-variant-numeric
 :root[data-theme="light"] .diagram [data-diagram-theme="light"] { display: block; }
 .diagram svg { display: block; max-width: 100%; height: auto; margin-inline: auto; }
 
+.prose .youtube-short { width: min(100%, 15rem); margin-inline: auto; }
+.youtube-short iframe { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border: 0; border-radius: .65rem; background: var(--surface); }
+
+@media (min-width: 69rem) {
+  .prose:has(> .youtube-short) { display: flow-root; max-width: min(72ch, 48rem); }
+  .prose > .youtube-short {
+    float: right;
+    clear: right;
+    margin: .35rem -17rem 1.6rem 2rem;
+  }
+}
+
 @media (max-width: 38rem) {
   .post-list li { grid-template-columns: minmax(0, 1fr); }
   .shell { width: calc(100% - 2rem); }

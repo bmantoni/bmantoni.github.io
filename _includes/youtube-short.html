@@ -1,0 +1,10 @@
+<figure class="youtube-short">
+  <iframe
+    src="https://www.youtube-nocookie.com/embed/{{ include.id | escape }}?playsinline=1"
+    title="{{ include.title | escape }}"
+    width="240" height="427" loading="lazy"
+    referrerpolicy="strict-origin-when-cross-origin"
+    allow="encrypted-media; picture-in-picture; fullscreen"
+    allowfullscreen></iframe>
+  <figcaption><a href="https://www.youtube.com/shorts/{{ include.id | escape }}">{{ include.title | escape }} on YouTube</a></figcaption>
+</figure>

@@ -39,6 +39,8 @@ Jekyll builds a static site from Markdown and Liquid. `index.html` lists posts. 
 
 ## Preview and publish
 
+For a YouTube Short, put `{% include youtube-short.html id="VIDEO_ID" title="Descriptive title" %}` on its own line with blank lines around it. Use the ID after `/shorts/` in the YouTube URL. The site places the player beside the text when there is room and inline on narrower screens. Use the Jekyll preview to check the embed.
+
 1. Use the local preview command in [README.md](README.md). Keep unfinished posts and unpublished media in the local working copy.
 2. Review the article on desktop and mobile. Check text and captions, links, code overflow, image and GIF loading, video playback, formulas, and diagram rendering in the local preview.
 3. After editorial approval, stage the article and its approved media by filename, commit, and push to `main`. The workflow in `.github/workflows/pages.yml` deploys from `main`. Verify the deployment and final article URL.
