@@ -13,7 +13,6 @@
   --token-comment: light-dark(#56615b, #aab7cb);
   --token-number: light-dark(#94451c, #ffba93);
   --token-name: light-dark(#28598a, #a5cbff);
-  --diagram-paper: #fafafa;
   --mono: "Cascadia Code", Consolas, monospace;
   font: 100% / 1.6 system-ui, sans-serif;
   color: var(--ink);
@@ -86,7 +85,9 @@ time { color: var(--muted); font: .85rem / 1.6 var(--mono); font-variant-numeric
 .prose th { background: var(--surface); }
 .prose hr { border: 0; border-top: 1px solid var(--rule); margin-block: 2rem; }
 .prose :is(.diagram, mjx-container[display="true"]) { max-width: 100%; overflow-x: auto; overflow-y: hidden; padding-block: .5rem; }
-.diagram { background: var(--diagram-paper); border: 1px solid var(--rule); border-radius: .65rem; }
+.diagram { background: var(--surface); border: 1px solid var(--rule); border-radius: .65rem; }
+.diagram [data-diagram-theme="light"], :root[data-theme="light"] .diagram [data-diagram-theme="dark"] { display: none; }
+:root[data-theme="light"] .diagram [data-diagram-theme="light"] { display: block; }
 .diagram svg { display: block; max-width: 100%; height: auto; margin-inline: auto; }
 
 @media (max-width: 38rem) {
