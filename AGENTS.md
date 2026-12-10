@@ -2,6 +2,12 @@
 
 `bmantoni/bmantoni.github.io` is the publishing repository for the generative psychedelic visualizer project. The dedicated ChatGPT project is where the author discusses the visualizer's design and editorial direction. GitHub holds the shared project context, and this repository is where Codex prepares article drafts, publication media, and site edits. Treat the [visualizer repository](https://github.com/bmantoni/thematic-evolution-ai-video-generator) as read-only from this workstream unless the author explicitly requests changes there.
 
+## Idea development and handoff
+
+The author develops blog ideas in a separate ChatGPT session and keeps the resulting notes as Markdown files in `_ideas/`. When an idea is developed enough for drafting, the author brings it to Codex in this repository. A request to pick up the next idea refers to the sole note in `_ideas/` when there is only one.
+
+Start by reading the selected note and checking `_posts/` for a corresponding draft. Use the note as the editorial brief, preserving the author's observations, intended angle, and open questions. Continue an existing draft when it covers the same idea. Otherwise, create a draft in `_posts/` using the conventions below. Keep the idea note for reference and prepare the draft for the author's review. Publishing requires explicit editorial approval.
+
 ## Retrieve project context
 
 Read the following files on the visualizer repository's current default branch when starting or resuming work on an article. Record the source commit for claims that depend on a specific revision.
